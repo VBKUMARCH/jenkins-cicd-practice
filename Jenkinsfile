@@ -3,6 +3,9 @@ pipeline {
   tools {
         maven 'Maven-3.9.11'
     }
+  environment {
+        PATH+DOCKER = '/usr/local/bin'
+  }
   stages{
     stage('Maven Version'){
       steps{
