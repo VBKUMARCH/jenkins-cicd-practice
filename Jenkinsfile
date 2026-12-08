@@ -35,6 +35,7 @@ pipeline {
             withEnv(["PATH+DOCKER=/usr/local/bin"]) {
             sh 'docker build -t jenkins-cicd-practice:1.0-SNAPSHOT .'
             sh 'docker run --rm jenkins-cicd-practice:1.0-SNAPSHOT'
+            }
           }
     }
   }
