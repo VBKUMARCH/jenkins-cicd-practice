@@ -2,6 +2,11 @@ pipeline {
   agent any
 
   stages{
+    stage('Maven Version'){
+      steps{
+        sh 'mvn -version'
+      }
+    }
     stage ('Checkout'){
       steps {
         echo 'Source code checkout completed'
