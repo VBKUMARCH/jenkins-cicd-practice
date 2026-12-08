@@ -34,6 +34,7 @@ pipeline {
   post{
     success{
         echo 'CICD Pipeline completed successfully!'
+	archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
     }
     failure{
         echo 'CICD Pipeline failed'
