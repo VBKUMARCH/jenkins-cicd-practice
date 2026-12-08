@@ -25,10 +25,9 @@ pipeline {
       }
     }
 
-    stage ('Build'){
+    stage ('Build, Test & Package'){
       steps{
-        echo 'Build stage started'
-        echo 'Ready for Maven Integration'
+        sh 'mvn -B clean verify'        
       }  
     }
   }
