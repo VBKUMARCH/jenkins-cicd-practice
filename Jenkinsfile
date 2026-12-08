@@ -3,9 +3,6 @@ pipeline {
   tools {
         maven 'Maven-3.9.11'
     }
-  environment {
-        PATH+DOCKER = '/usr/local/bin'
-  }
   stages{
     stage('Maven Version'){
       steps{
@@ -35,6 +32,7 @@ pipeline {
     }
     stage('Container Build & Run') {
           steps {
+            withEnv(["PATH+DOCKER=/usr/local/bin"]) {
             sh 'docker build -t jenkins-cicd-practice:1.0-SNAPSHOT .'
             sh 'docker run --rm jenkins-cicd-practice:1.0-SNAPSHOT'
           }
