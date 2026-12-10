@@ -62,7 +62,7 @@ pipeline {
                 trap 'docker stop "$container" >/dev/null 2>&1 || true' EXIT
 
                 for attempt in 1 2 3 4 5 6 7 8 9 10; do
-                  if curl --fail --silent http://localhost:8081/hello >/dev/null; then
+                  if (curl --fail --silent http://localhost:8081/hello >/dev/null); then
                     echo "GET /hello succeeded"
                     exit 0
                   fi
