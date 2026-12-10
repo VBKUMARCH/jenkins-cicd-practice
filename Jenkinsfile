@@ -50,7 +50,14 @@ pipeline {
             }
           }
     }
-  }
+    stage('Deploy to Test'){
+    	steps{
+    		withEnv(["PATH+DOCKER=/usr/local/bin"]) {
+    		sh 'docker run --pull=always --rm vbkumar11/jenkins-cicd-practice:1.0-SNAPSHOT'
+    		}
+    	    }
+         }
+}
   post{
     success{
         echo 'CICD Pipeline completed successfully!'
