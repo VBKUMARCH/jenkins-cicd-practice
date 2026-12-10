@@ -30,11 +30,23 @@ pipeline {
         sh 'mvn -B clean verify'        
       }  
     }
-    stage('Container Build & Run') {
+    stage('Container Build Run & Push') {
           steps {
             withEnv(["PATH+DOCKER=/usr/local/bin"]) {
-            sh 'docker build -t jenkins-cicd-practice:1.0-SNAPSHOT .'
-            sh 'docker run --rm jenkins-cicd-practice:1.0-SNAPSHOT'
+            withCredentials([usernamePassword(
+              credentialsId: 'dockerhub-creds',
+              usernameVariable: 'DOCKERHUB_USER',
+              passwordVariable: 'DOCKERHUB_TOKEN'
+              )]) {
+            sh '''
+            	set +x
+            	docker build -t "$DOCKERHUB_USER/jenkins-cicd-practice:1.0-SNAPSHOT" .
+            	docker run --rm "$DOCKERHUB_USER/jenkins-cicd-practice:1.0-SNAPSHOT"
+            	printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USER" --password-stdin
+            	trap 'docker logout >/dev/null 2>&1 || true' EXIT
+              docker push "$DOCKERHUB_USER/jenkins-cicd-practice:1.0-SNAPSHOT"
+            	''' 
+             }
             }
           }
     }
